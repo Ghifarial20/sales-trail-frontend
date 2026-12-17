@@ -1,0 +1,46 @@
+{
+  "$comment": "Penjelasan: docs/STRUCTURE.md",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.config.*",
+    ".*",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "vitest.setup.ts",
+    "next-env.d.ts",
+    "public/**",
+    "src/*.ts",
+    "src/app/**",
+    "src/features/*/**",
+    "src/shared/*/**",
+    "src/api/**",
+    "e2e/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "src/features/*.*",
+      "reason": "kode fitur harus di src/features/<fitur>/"
+    },
+    {
+      "pattern": "src/components/**",
+      "reason": "komponen bersama di src/shared/, komponen fitur di src/features/<fitur>/components/"
+    }
+  ],
+  "generated": [
+    "src/api/generated/**"
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "dist/**",
+    ".next/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**"
+  ]
+}
