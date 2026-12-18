@@ -1,9 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // @backend: butuh app-backend berjalan di API_URL; dilewati di CI repo ini.
 test("status API tampil dari backend asli @backend", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("API terhubung")).toBeVisible();
+});
+
+const horizontalOverflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+test("status API terhubung tampil tanpa gulir horizontal", async ({ page }) => {
+  await page.route("**/api/health", (route) =>
+    route.fulfill({ status: 200, json: { status: "ok" } }),
+  );
+  await page.goto("/");
+  await expect(page.getByText("API terhubung")).toBeVisible();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 });
 
 test("kegagalan API tampil tanpa gulir horizontal", async ({ page }) => {
@@ -22,8 +34,5 @@ test("kegagalan API tampil tanpa gulir horizontal", async ({ page }) => {
   expect(retry?.height).toBeGreaterThanOrEqual(44);
   expect(retry?.width).toBeGreaterThanOrEqual(44);
 
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 });
